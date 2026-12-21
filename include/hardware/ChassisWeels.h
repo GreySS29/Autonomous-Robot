@@ -14,6 +14,7 @@ public:
 private:
     std::unique_ptr<IMotorPWM> m_left;
     std::unique_ptr<IMotorPWM> m_right;
+    float kf_voltage = 0.7;
 
     void forward_imp() override;
     void back_imp() override;

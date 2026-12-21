@@ -39,11 +39,12 @@ void MotorPWM::write_pins(V in1, V in2)
     request_.set_values(pins_, gpiod::line::values{in1, in2});
 }
 
-void MotorPWM::set_speed(float s)
+void MotorPWM::set_speed(float s) // 0.7 for 12.6 V battery pack 
 {
-    if (s > 0)      write_pins(V::ACTIVE,   V::INACTIVE);
-    else if (s < 0) write_pins(V::INACTIVE, V::ACTIVE);
-    else            write_pins(V::INACTIVE, V::INACTIVE);
+    if (s > 0 && s <=0.7)      write_pins(V::ACTIVE,   V::INACTIVE);
+    else if (s>= -0.7 && s < 0) write_pins(V::INACTIVE, V::ACTIVE);
+    else            
+    {write_pins(V::INACTIVE, V::INACTIVE);}
 
     pwm_.set_duty(std::fabs(s));
     state_ = MotorState::SpeedMode;
@@ -58,7 +59,7 @@ void MotorPWM::set_state(MotorState new_state)
     case MotorState::ActiveBack: write_pins(V::INACTIVE, V::ACTIVE);   break;
     default: throw std::invalid_argument("Invalid motor state");
     }
-    pwm_.set_duty(1.0f);
+    pwm_.set_duty(0.7f); // for 12.6 Battery 
     state_ = new_state;
 }
 
