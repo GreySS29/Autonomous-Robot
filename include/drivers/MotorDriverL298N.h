@@ -1,10 +1,10 @@
 #pragma once
 
-#include "../hardware/IMotor.h"
+#include "../Interfaces/IMotorDirver.h"
 #include <gpiod.hpp>
 #include <string>
 
-class MotorDriverL298N final : public IMotor
+class MotorDriverL298N final : public IMotorDirver
 {
 public:
     MotorDriverL298N(gpiod::line::offset pin1,

@@ -1,10 +1,10 @@
 #pragma once
 #include <chrono>
 #include <thread>
-#include "IMotor.h"
+#include "IMotorDriver.h"
 
 
-class IMotorPWM : public IMotor
+class IMotorDriver_PWM : public IMotorDriver
 {
 public:
     virtual void set_speed(float s) = 0;
