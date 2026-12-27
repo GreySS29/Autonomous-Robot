@@ -46,7 +46,7 @@ I plan to finish the full build by the end of January. Afterward, the new classe
 
 
 ![base](doc/version%200.2/front_sensors.jpg)
-![base](doc/version%200.2/shassis_with battery pack.jpg)
+![base](doc/version%200.2/shassis_with_batterypack.jpg)
 ![base](doc/version%200.2/draw_last.jpg)
-![base](doc/version%200.2/full_without connection.jpg)
+![base](doc/version%200.2/full_without_connection.jpg)
 
