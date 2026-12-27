@@ -1,5 +1,5 @@
 #pragma once 
-#include "../Interfaces/IMotor.h"
+#include "../Interfaces/IMotorDriver.h"
 #include <memory>
 #include <thread>
 #include <mutex>
@@ -7,8 +7,8 @@
 
 class Chassis {
         private:
-        std::unique_ptr<IMotor> leftMot_;
-        std::unique_ptr<IMotor> rightMot_;
+        std::unique_ptr<IMotorDriver> leftMot_;
+        std::unique_ptr<IMotorDriver> rightMot_;
         std::atomic<bool> emergency_stop_{false};
         std::mutex mutex_;
 
@@ -42,7 +42,7 @@ class Chassis {
        
 
     public:
-        Chassis(std::unique_ptr<IMotor> left, std::unique_ptr <IMotor> right) : 
+        Chassis(std::unique_ptr<IMotorDriver> left, std::unique_ptr <IMotorDriver> right) : 
             leftMot_(std::move(left)) , rightMot_(std::move(right))
     {}
 

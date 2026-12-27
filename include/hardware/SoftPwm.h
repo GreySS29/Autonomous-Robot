@@ -3,12 +3,13 @@
 #include <thread>
 #include <chrono>
 #include <algorithm>
+#include <string>
 #include "../Interfaces/IPwm.h"
 
 class SoftPwm : public IPwm 
 {
 public:
-    SoftPwm(gpiod::line::offset pin, const std::string& chip_path, double freq_hz = 200.0) 
+    SoftPwm(gpiod::line::offset pin, const std::string& chip_path, double freq_hz = 200.0 , float voltage_coef = 1.) 
         : pin_(pin),
           period_(std::chrono::duration_cast<std::chrono::steady_clock::duration>(
                       std::chrono::duration<double>(1.0 / freq_hz))),
@@ -17,10 +18,12 @@ public:
               .add_line_settings(pin_,
                   gpiod::line_settings()
                       .set_direction(gpiod::line::direction::OUTPUT)
-                      .set_output_value(gpiod::line::value::ACTIVE)) // changed . didn't check
+                      .set_output_value(gpiod::line::value::INACTIVE)) 
               .do_request()),
+          voltage_coef_(voltage_coef) {}
           running_(true),
-          thread_([this] { run(); }) {}
+          thread_([this] { run(); }),
+          
 
     ~SoftPwm() override {
         running_ = false;
@@ -28,7 +31,7 @@ public:
         try { request_.set_value(pin_, gpiod::line::value::INACTIVE); } catch (...) {}
     }
 
-    void set_duty(float d) override { duty_ = std::clamp(d, 0.0f, 1.0f); }
+    void set_duty(float d) override { duty_ = (std::clamp(d, 0.0f, 1.0f)) * voltage_coef_; }
 
 private:
     void run() {
@@ -53,6 +56,8 @@ private:
     std::chrono::steady_clock::duration period_;
     gpiod::line_request request_;
     std::atomic<float> duty_{0.0f};
+    const float voltage_coef_; 
     std::atomic<bool> running_;
-    std::thread thread_;        
+    std::thread thread_;    
+        
 };

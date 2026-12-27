@@ -5,15 +5,15 @@
 
 
 
-class IMotor
+class IMotorDriver
 {
 public:
-    virtual ~IMotor() = default;
+    virtual ~IMotorDriver() = default;
     virtual void set_state(MotorState s) = 0;
     virtual MotorState get_state() const noexcept = 0;
 
 protected:
-    IMotor() = default;
-    IMotor(const IMotor&) = default;       
-    IMotor& operator=(const IMotor&) = default;
+    IMotorDriver() = default;
+    IMotorDriver(const IMotorDriver&) = default;       
+    IMotorDriver& operator=(const IMotorDriver&) = default;
 };

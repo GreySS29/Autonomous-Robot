@@ -31,32 +31,27 @@ public:
                       .set_direction(gpiod::line::direction::OUTPUT)
                       .set_output_value(gpiod::line::value::INACTIVE))
               .do_request()},
-          pwm_left_{pwm_1, chip_path},
-          pwm_right_{pwm_2, chip_path}
+          pwm_left_{pwm_1, chip_path, 200 ,get_pwm_coef()},
+          pwm_right_{pwm_2, chip_path, 200 ,get_pwm_coef()}
     {}
 
     MD_TB12(const MD_TB12&) = delete;
     MD_TB12& operator=(const MD_TB12&) = delete;
 
-    MotorState get_state(Side s) const noexcept
-    {
-        return s == Motor::Left ? left_state_ : right_state_;
-    }
+
+    MotorState get_state(Motor s) const noexcept{return s == Motor::Left ? left_state_ : right_state_;}
 
     void set_speed override(float s);
-    void set_state override(Side side, MotorState new_state);
+    void set_state override(Motor motor, MotorState new_state);
     void brake() override;
     void coast() override;
+    short get_IN_voltage() const override {return In_voltage_;}
+    float get_pwm_coef() const;
+
 
 private:
-    static gpiod::line::offsets validated(gpiod::line::offsets p)
-    {
-        std::sort(p.begin(), p.end());
-        if (std::adjacent_find(p.begin(), p.end()) != p.end())
-            throw std::invalid_argument("pins are identical");
-        return p;
-    }
-
+    static gpiod::line::offsets validated(gpiod::line::offsets p);
+    
     gpiod::line::offsets pins_;
     Motor_25m_9v         left_m_;
     Motor_25m_9v         right_m_;
@@ -67,4 +62,5 @@ private:
     SoftPwm              pwm_right_;
     MotorState           left_state_  = MotorState::Inactive;
     MotorState           right_state_ = MotorState::Inactive;
+    static constexpr short In_voltage_ = 12;
 };
