@@ -12,12 +12,24 @@ int main()
     try {
        Tank tank;
        tank.stop();
-       while (true)
+       char kcontrol;
+       while (std::cin >> kcontrol)
        {
-        tank.active_safety();
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+        if (kcontrol == 'k') tank.get_control_on_keyboard();
+        else if (kcontrol =='s') {
+            std::cout << "input second >>" << std::endl;
+            int second{};
+            std::cin >> second; 
+            std::chrono::seconds seconds{second};
+            
+            tank.go_straight(seconds);
+        }
        }
        tank.stop();
+       
+       
+       
+       
 
 
        
